@@ -1,11 +1,9 @@
 # Cloud Lab 3 Submission — AWS Storage Options
 
-Copy this template to `cc-lab-YOUR_ID/lab3/README.md` in your own repository. Follow [the instructions](https://course.rathpisey.site/itc-i5gic-cc/doc/labs/lab3/lab3-instruction.md). Put your screenshots in `lab3/images/` with the file names below.
-
 - **Student name:** PHORN Sophath
 - **Student ID:** `e20220628`
 - **Learner Lab user name:** `PHORN_SOPHATH`
-- **Date completed:** 1 December 2026
+- **Date completed:** 28 November 2026
 
 ---
 
@@ -80,7 +78,7 @@ Copy this template to `cc-lab-YOUR_ID/lab3/README.md` in your own repository. Fo
 
 ### 3. Why did you run `mkfs` on `instance-1` but not on `instance-2`?
 
-- `mkfs` (*make file system*, e.g., `sudo mkfs -t ext4 /dev/nvme1n1`) formats a raw block storage device by initializing file system structures such as partition metadata, superblocks, and inode tables.
+- `mkfs` (_make file system_, e.g., `sudo mkfs -t ext4 /dev/nvme1n1`) formats a raw block storage device by initializing file system structures such as partition metadata, superblocks, and inode tables.
 - When `Backup Volume` was first created and attached to `instance-1`, it was a brand-new, raw block device with no file system. Therefore, `mkfs` had to be executed on `instance-1` to create the `ext4` file system before any files or directories could be stored on it.
 - Formatting permanently writes the file system onto the storage blocks of the EBS volume itself. When the volume was detached from `instance-1` and reattached to `instance-2`, the `ext4` file system and all stored data (including `testfile.txt`) remained intact.
 - Running `mkfs` on `instance-2` would have formatted the device again, overwriting the existing file system and destroying all data on the volume. Therefore, `instance-2` only needed to mount the existing file system (`mount`) without running `mkfs`.
