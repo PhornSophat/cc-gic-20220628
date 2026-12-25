@@ -30,7 +30,7 @@ spec:
                 fieldRef:
                   fieldPath: spec.nodeName
             - name: TEAM_CODE
-              value: "none"
+              value: "T10-NSUC"
           readinessProbe:
             httpGet:
               path: /whoami
